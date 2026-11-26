@@ -1,0 +1,6 @@
+__pycache__/
+*.py[cod]
+
+/bus_lane_corridor/.demand-*.tmp
+/bus_lane_corridor/outputs/*
+!/bus_lane_corridor/outputs/.gitkeep

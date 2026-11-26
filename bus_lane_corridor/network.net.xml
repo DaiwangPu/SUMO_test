@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-11-26 18:26:12 by Eclipse SUMO netconvert Version 1.24.0
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <node-files value="network.nod.xml"/>
+        <edge-files value="network.edg.xml"/>
+        <connection-files value="network.con.xml"/>
+        <tllogic-files value="network.tll.xml"/>
+    </input>
+
+    <output>
+        <output-file value="network.net.xml"/>
+    </output>
+
+    <junctions>
+        <no-turnarounds value="true"/>
+    </junctions>
+
+</netconvertConfiguration>
+-->
+
+<net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="0.00,0.00" convBoundary="0.00,0.00,1050.00,0.00" origBoundary="0.00,0.00,1050.00,0.00" projParameter="!"/>
+
+    <edge id=":n_900_0" function="internal">
+        <lane id=":n_900_0_0" index="0" allow="bus" speed="13.89" length="0.10" width="3.50" shape="900.00,-3.50 900.00,-3.50"/>
+        <lane id=":n_900_0_1" index="1" allow="passenger" speed="13.89" length="0.10" width="3.50" shape="900.00,0.00 900.00,0.00"/>
+        <lane id=":n_900_0_2" index="2" allow="passenger" speed="13.89" length="0.10" width="3.50" shape="900.00,3.50 900.00,3.50"/>
+    </edge>
+    <edge id=":tls_end_0" function="internal">
+        <lane id=":tls_end_0_0" index="0" allow="bus" speed="13.89" length="0.10" width="3.50" shape="1000.00,-3.50 1000.00,-3.50"/>
+        <lane id=":tls_end_0_1" index="1" allow="passenger" speed="13.89" length="0.10" width="3.50" shape="1000.00,0.00 1000.00,0.00"/>
+        <lane id=":tls_end_0_2" index="2" allow="passenger" speed="13.89" length="0.10" width="3.50" shape="1000.00,3.50 1000.00,3.50"/>
+    </edge>
+
+    <edge id="exit" from="tls_end" to="n_sink" priority="1" spreadType="center">
+        <lane id="exit_0" index="0" allow="bus" speed="13.89" length="50.00" width="3.50" shape="1000.00,-3.50 1050.00,-3.50" changeLeft="emergency"/>
+        <lane id="exit_1" index="1" allow="passenger" speed="13.89" length="50.00" width="3.50" shape="1000.00,0.00 1050.00,0.00" changeLeft="emergency" changeRight="emergency"/>
+        <lane id="exit_2" index="2" allow="passenger" speed="13.89" length="50.00" width="3.50" shape="1000.00,3.50 1050.00,3.50" changeLeft="emergency" changeRight="emergency"/>
+    </edge>
+    <edge id="main_0" from="n_start" to="n_900" priority="1" spreadType="center">
+        <lane id="main_0_0" index="0" allow="bus" speed="13.89" length="900.00" width="3.50" shape="0.00,-3.50 900.00,-3.50" changeLeft="emergency"/>
+        <lane id="main_0_1" index="1" allow="passenger" speed="13.89" length="900.00" width="3.50" shape="0.00,0.00 900.00,0.00" changeLeft="emergency passenger" changeRight="emergency"/>
+        <lane id="main_0_2" index="2" allow="passenger" speed="13.89" length="900.00" width="3.50" shape="0.00,3.50 900.00,3.50" changeLeft="emergency" changeRight="emergency passenger"/>
+    </edge>
+    <edge id="main_1" from="n_900" to="tls_end" priority="1" spreadType="center">
+        <lane id="main_1_0" index="0" allow="bus" speed="13.89" length="100.00" width="3.50" shape="900.00,-3.50 1000.00,-3.50" changeLeft="emergency"/>
+        <lane id="main_1_1" index="1" allow="passenger" speed="13.89" length="100.00" width="3.50" shape="900.00,0.00 1000.00,0.00" changeLeft="emergency" changeRight="emergency"/>
+        <lane id="main_1_2" index="2" allow="passenger" speed="13.89" length="100.00" width="3.50" shape="900.00,3.50 1000.00,3.50" changeLeft="emergency" changeRight="emergency"/>
+    </edge>
+
+    <tlLogic id="tls_end" type="static" programID="fixed" offset="0">
+        <phase duration="30" state="GGG" name="green"/>
+        <phase duration="3"  state="yyy" name="yellow"/>
+        <phase duration="30" state="rrr" name="red"/>
+    </tlLogic>
+
+    <junction id="n_900" type="priority" x="900.00" y="0.00" incLanes="main_0_0 main_0_1 main_0_2" intLanes=":n_900_0_0 :n_900_0_1 :n_900_0_2" shape="900.00,5.25 900.00,-5.25 900.00,5.25">
+        <request index="0" response="000" foes="000" cont="0"/>
+        <request index="1" response="000" foes="000" cont="0"/>
+        <request index="2" response="000" foes="000" cont="0"/>
+    </junction>
+    <junction id="n_sink" type="dead_end" x="1050.00" y="0.00" incLanes="exit_0 exit_1 exit_2" intLanes="" shape="1050.00,-5.25 1050.00,5.25"/>
+    <junction id="n_start" type="dead_end" x="0.00" y="0.00" incLanes="" intLanes="" shape="0.00,5.25 0.00,-5.25"/>
+    <junction id="tls_end" type="traffic_light" x="1000.00" y="0.00" incLanes="main_1_0 main_1_1 main_1_2" intLanes=":tls_end_0_0 :tls_end_0_1 :tls_end_0_2" shape="1000.00,5.25 1000.00,-5.25 1000.00,5.25">
+        <request index="0" response="000" foes="000" cont="0"/>
+        <request index="1" response="000" foes="000" cont="0"/>
+        <request index="2" response="000" foes="000" cont="0"/>
+    </junction>
+
+    <connection from="main_0" to="main_1" fromLane="0" toLane="0" via=":n_900_0_0" dir="s" state="M"/>
+    <connection from="main_0" to="main_1" fromLane="1" toLane="1" via=":n_900_0_1" dir="s" state="M"/>
+    <connection from="main_0" to="main_1" fromLane="2" toLane="2" via=":n_900_0_2" dir="s" state="M"/>
+    <connection from="main_1" to="exit" fromLane="0" toLane="0" via=":tls_end_0_0" tl="tls_end" linkIndex="0" dir="s" state="O"/>
+    <connection from="main_1" to="exit" fromLane="1" toLane="1" via=":tls_end_0_1" tl="tls_end" linkIndex="1" dir="s" state="O"/>
+    <connection from="main_1" to="exit" fromLane="2" toLane="2" via=":tls_end_0_2" tl="tls_end" linkIndex="2" dir="s" state="O"/>
+
+    <connection from=":n_900_0" to="main_1" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":n_900_0" to="main_1" fromLane="1" toLane="1" dir="s" state="M"/>
+    <connection from=":n_900_0" to="main_1" fromLane="2" toLane="2" dir="s" state="M"/>
+    <connection from=":tls_end_0" to="exit" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":tls_end_0" to="exit" fromLane="1" toLane="1" dir="s" state="M"/>
+    <connection from=":tls_end_0" to="exit" fromLane="2" toLane="2" dir="s" state="M"/>
+
+</net>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- x 轴为车辆行驶方向，单位：m。 -->
+<nodes>
+    <node id="n_start" x="0" y="0" type="priority"/>
+    <!-- 900 m 分界点：前段允许普通车互相换道，后段禁止换道。 -->
+    <node id="n_900" x="900" y="0" type="priority"/>
+    <!-- 1000 m 处的终点信号灯。 -->
+    <node id="tls_end" x="1000" y="0" type="traffic_light"/>
+    <node id="n_sink" x="1050" y="0" type="priority"/>
+</nodes>

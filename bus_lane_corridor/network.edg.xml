@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  SUMO 的 lane index 从右向左编号：0 为最右侧车道。
+  普通车（passenger）只能使用 lane 1、2；公交车只能使用 lane 0。
+-->
+<edges>
+    <!-- 前 900 m：普通车可在 lane 1 和 lane 2 之间双向换道。 -->
+    <edge id="main_0" from="n_start" to="n_900" priority="1" numLanes="3"
+          speed="13.89" spreadType="center">
+        <lane index="0" allow="bus" width="3.5" changeLeft="emergency"/>
+        <lane index="1" allow="passenger" width="3.5"
+              changeLeft="passenger emergency" changeRight="emergency"/>
+        <lane index="2" allow="passenger" width="3.5"
+              changeLeft="emergency" changeRight="passenger emergency"/>
+    </edge>
+
+    <!-- 末端 100 m：禁止普通车和公交车换道。 -->
+    <edge id="main_1" from="n_900" to="tls_end" priority="1" numLanes="3"
+          speed="13.89" spreadType="center">
+        <lane index="0" allow="bus" width="3.5" changeLeft="emergency"/>
+        <lane index="1" allow="passenger" width="3.5"
+              changeLeft="emergency" changeRight="emergency"/>
+        <lane index="2" allow="passenger" width="3.5"
+              changeLeft="emergency" changeRight="emergency"/>
+    </edge>
+
+    <!-- 信号灯后的短出口边，车辆在此驶出仿真网络。 -->
+    <edge id="exit" from="tls_end" to="n_sink" priority="1" numLanes="3"
+          speed="13.89" spreadType="center">
+        <lane index="0" allow="bus" width="3.5" changeLeft="emergency"/>
+        <lane index="1" allow="passenger" width="3.5"
+              changeLeft="emergency" changeRight="emergency"/>
+        <lane index="2" allow="passenger" width="3.5"
+              changeLeft="emergency" changeRight="emergency"/>
+    </edge>
+</edges>

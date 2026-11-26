@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  终点信号灯：三个受控连接分别对应 lane 0、1、2。
+  两个主相位为通行相位和红灯相位；黄灯作为通行相位的过渡相位。
+  完整周期 = 30 + 3 + 30 = 63 s。
+-->
+<tlLogics>
+    <tlLogic id="tls_end" type="static" programID="fixed" offset="0">
+        <phase duration="30" state="GGG" name="green"/>
+        <phase duration="3" state="yyy" name="yellow"/>
+        <phase duration="30" state="rrr" name="red"/>
+    </tlLogic>
+</tlLogics>

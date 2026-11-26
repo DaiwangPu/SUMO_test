@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<routes>
+    <!-- CAV 为网联自动驾驶车辆。 -->
+    <vType id="CAV" vClass="passenger" carFollowModel="CACC"
+           length="5.0" minGap="2.5" accel="2.6" decel="4.5" tau="1.0"
+           maxSpeed="13.89" actionStepLength="0.1" color="0,140,100"
+           laneChangeModel="LC2013" lcKeepRight="0">
+        <param key="connected" value="true"/>
+    </vType>
+
+    <!-- CHV 为网联人工驾驶车辆。 -->
+    <vType id="CHV" vClass="passenger" carFollowModel="IDM"
+           length="5.0" minGap="2.5" accel="2.6" decel="3.0" tau="1.2"
+           maxSpeed="13.89" actionStepLength="0.5" color="0,102,204"
+           laneChangeModel="LC2013" lcKeepRight="0">
+        <param key="connected" value="true"/>
+    </vType>
+
+    <!-- HV 为非网联人工驾驶车辆，Krauss 的 sigma 表示驾驶随机性。 -->
+    <vType id="HV" vClass="passenger" carFollowModel="Krauss"
+           length="5.0" minGap="2.5" accel="2.6" decel="4.5" tau="1.2" sigma="0.5"
+           maxSpeed="13.89" actionStepLength="1.0" color="125,125,125"
+           laneChangeModel="LC2013" lcKeepRight="0">
+        <param key="connected" value="false"/>
+    </vType>
+
+    <!-- 网联人工驾驶公交关闭主动换道，保持在最右侧车道。 -->
+    <vType id="bus" vClass="bus" carFollowModel="IDM"
+           length="12.0" minGap="3.0" accel="1.3" decel="4.0" tau="1.8"
+           maxSpeed="13.89" actionStepLength="0.5" color="220,80,40"
+           laneChangeModel="LC2013" lcKeepRight="0"
+           lcStrategic="-1" lcCooperative="-1" lcSpeedGain="0">
+        <param key="connected" value="true"/>
+    </vType>
+
+    <route id="car_route" edges="main_0 main_1 exit"/>
+    <route id="bus_route" edges="main_0 main_1 exit"/>
+</routes>

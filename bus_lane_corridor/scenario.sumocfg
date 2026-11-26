@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+    <input>
+        <net-file value="network.net.xml"/>
+        <route-files value="routes.rou.xml,demand.rou.xml"/>
+    </input>
+
+    <time>
+        <begin value="0"/>
+        <end value="1200"/>
+        <step-length value="0.1"/>
+    </time>
+
+    <processing>
+        <step-method.ballistic value="true"/>
+    </processing>
+
+    <output>
+        <tripinfo-output value="outputs/tripinfo.xml"/>
+        <lanechange-output value="outputs/lanechanges.xml"/>
+        <fcd-output value="outputs/fcd.xml"/>
+        <summary-output value="outputs/summary.xml"/>
+        <summary-output.period value="1"/>
+    </output>
+
+    <fcd_device>
+        <device.fcd.period value="1"/>
+    </fcd_device>
+
+    <report>
+        <no-step-log value="true"/>
+        <verbose value="false"/>
+    </report>
+</configuration>
