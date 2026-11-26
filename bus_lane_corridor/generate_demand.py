@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+from collections.abc import Sequence
 from fractions import Fraction
 from pathlib import Path
 from tempfile import NamedTemporaryFile
@@ -24,29 +25,14 @@ def nonnegative_fraction(value: str) -> Fraction:
     return number
 
 
-def main() -> None:
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument(
-        "--social-vph", type=nonnegative_fraction, default=Fraction(900),
-        help="Total social traffic in vehicles per hour (default 900).",
-    )
-    parser.add_argument(
-        "--ratios", nargs=3, type=nonnegative_fraction,
-        metavar=("CAV", "CHV", "HV"), default=(Fraction(1, 3),) * 3,
-        help="Shares in CAV CHV HV order, summing to 1 (default 1/3 each).",
-    )
-    parser.add_argument(
-        "--bus-vph", type=nonnegative_fraction, default=Fraction(60),
-        help="Independent bus demand in vehicles per hour (default 60).",
-    )
-    args = parser.parse_args()
-    if sum(args.ratios) != 1:
-        parser.error("--ratios must sum to 1.")
-
-    rates = {kind: args.social_vph * share for kind, share in zip(SOCIAL_TYPES, args.ratios)}
+def write_demand(
+    output_file: Path, *, social_vph: Fraction, ratios: Sequence[Fraction], bus_vph: Fraction,
+) -> dict[str, Fraction]:
+    """Write the flows for one scenario given normalized shares in SOCIAL_TYPES order."""
+    rates = {kind: social_vph * share for kind, share in zip(SOCIAL_TYPES, ratios)}
     flows: list[tuple[Fraction, str, int, Fraction]] = []
-    if args.bus_vph:
-        flows.append((Fraction(0), "bus", 0, args.bus_vph))
+    if bus_vph:
+        flows.append((Fraction(0), "bus", 0, bus_vph))
 
     for index, (kind, rate) in enumerate(rates.items()):
         if not rate:
@@ -79,17 +65,40 @@ def main() -> None:
 
     ET.indent(root, space="    ")
     temp_file = NamedTemporaryFile(
-        dir=DEMAND_FILE.parent, prefix=".demand-", suffix=".tmp", delete=False,
+        dir=output_file.parent, prefix=".demand-", suffix=".tmp", delete=False,
     )
     temp_path = Path(temp_file.name)
     try:
         with temp_file:
             ET.ElementTree(root).write(temp_file, encoding="utf-8", xml_declaration=True)
             temp_file.write(b"\n")
-        temp_path.replace(DEMAND_FILE)
+        temp_path.replace(output_file)
     finally:
         temp_path.unlink(missing_ok=True)
 
+    return rates
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--social-vph", type=nonnegative_fraction, default=Fraction(900),
+        help="Total social traffic in vehicles per hour (default 900).",
+    )
+    parser.add_argument(
+        "--ratios", nargs=3, type=nonnegative_fraction,
+        metavar=("CAV", "CHV", "HV"), default=(Fraction(1, 3),) * 3,
+        help="Shares in CAV CHV HV order, summing to 1 (default 1/3 each).",
+    )
+    parser.add_argument(
+        "--bus-vph", type=nonnegative_fraction, default=Fraction(60),
+        help="Independent bus demand in vehicles per hour (default 60).",
+    )
+    args = parser.parse_args()
+    if sum(args.ratios) != 1:
+        parser.error("--ratios must sum to 1.")
+
+    rates = write_demand(DEMAND_FILE, social_vph=args.social_vph, ratios=args.ratios, bus_vph=args.bus_vph)
     summary = ", ".join(f"{kind}={float(rate):g}" for kind, rate in rates.items())
     print(f"{DEMAND_FILE.name}: {summary}, bus={float(args.bus_vph):g} veh/h")
 

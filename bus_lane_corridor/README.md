@@ -27,6 +27,8 @@
 
 ## 运行方式
 
+如需顺序运行多组流量，编辑根目录的 [experiments.csv](../experiments.csv) 后双击 [run_experiments.cmd](../run_experiments.cmd)。批量设置与结果说明见 [项目 README](../README.md#windows-批量实验)。
+
 在此目录打开 PowerShell 后依次执行：
 
 ```powershell

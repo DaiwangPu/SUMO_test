@@ -13,11 +13,29 @@
 | HV 非网联人工驾驶 | Krauss | 300 辆/h |
 | 网联人工驾驶公交 | IDM | 60 辆/h |
 
-## 快速运行
+## Windows 批量实验
 
-项目已在 Eclipse SUMO 1.24 和 Python 3.13 上验证。将 SUMO 的 `bin` 目录加入 PATH，并确保 Python 能导入 `traci`。若通过 SUMO 安装目录提供 TraCI，将 `SUMO_HOME` 设为安装目录，脚本会从其 `tools` 目录加载。绘图需要 Matplotlib。
+项目已在 Eclipse SUMO 1.24 和 Python 3.13 上验证。将 Python 和 SUMO 的 `bin` 目录加入 PATH，并确保 Python 能导入 `traci`。若通过 SUMO 安装目录提供 TraCI，将 `SUMO_HOME` 设为安装目录，脚本会从其 `tools` 目录加载。
 
-在仓库根目录打开 PowerShell。
+1. 用 Excel 或记事本打开 [experiments.csv](experiments.csv)，一行填写一个场景，并保存为逗号分隔的 UTF-8 CSV。
+2. 双击仓库根目录下的 [run_experiments.cmd](run_experiments.cmd)。使用 IDE 时也可以直接运行 [run_experiments.py](bus_lane_corridor/run_experiments.py)。
+3. 打开 `bus_lane_corridor/outputs/experiments/` 下最新批次中的 `batch_summary.csv`，查看各场景的结果。
+
+| 表格列 | 填写方式 |
+| --- | --- |
+| `scenario` | 场景名称，例如 `q900` |
+| `social_vph` | 三类社会车辆合计流量，单位为辆/h |
+| `cav_weight`、`chv_weight`、`hv_weight` | 三类相对权重。例如 `1,1,1` 各占三分之一，`2,3,5` 分别占 20%、30%、50% |
+| `bus_vph` | 独立的公交流量，单位为辆/h |
+| `seed` | 随机种子，留空时为 23423 |
+
+表中预填了 600、900、1200 辆/h 三组社会车流量，公交均为 60 辆/h。程序按表格顺序逐组运行，每组完成后保存独立的发车需求、TraCI 时序、车辆轨迹、换道和行程文件。每次双击创建一个新批次目录，其中还有本次实验表的副本。
+
+汇总表为每组记录配置流量、各车型到达数，并分别统计社会车辆与公交的平均行程时间、在路等待时间和发车延迟。行程指标基于已到达车辆，某类没有到达车辆时相应均值留空。程序会先检查表格。通过检查后，如果某组运行失败，会在汇总表中标明并继续处理其余组。
+
+## 单场景运行
+
+如需使用 SUMO-GUI 查看单个场景，可在 IDE 中为 `run_traci.py` 添加 `--gui` 参数，或在终端执行以下命令。绘图需要 Matplotlib。
 
 ```powershell
 cd .\bus_lane_corridor
@@ -29,7 +47,7 @@ python .\plot_results.py
 
 结果写入 `bus_lane_corridor/outputs/`。其中 `traci_timeseries.csv` 记录信号状态和末端各车道的排队、速度，`tripinfo.xml` 记录行程和等待时间，`lanechanges.xml` 记录换道原因，`fcd.xml` 记录车辆轨迹。绘图脚本生成 `corridor_timeseries.png`。
 
-## 修改场景
+## 修改单场景与路网
 
 社会车辆每类的流量等于总流量乘该类占比。比例依次为 CAV、CHV、HV，三项之和为 1。公交流量独立设置。以下命令按当前默认值生成 `demand.rou.xml`。
 

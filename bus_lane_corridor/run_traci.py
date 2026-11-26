@@ -51,21 +51,39 @@ def parse_args() -> argparse.Namespace:
     return parser.parse_args()
 
 
-def main() -> None:
-    args = parse_args()
+def run_scenario(
+    *,
+    demand_file: Path | None = None,
+    output_dir: Path = OUTPUT_DIR,
+    seed: int | None = None,
+    gui: bool = False,
+    sumo_binary: str | None = None,
+) -> Path:
+    """Run once with an optional scenario-specific demand, seed, and output location."""
     traci = import_traci()
-    OUTPUT_DIR.mkdir(exist_ok=True)
+    output_dir = output_dir.resolve()
+    output_dir.mkdir(parents=True, exist_ok=True)
 
-    sumo_binary = args.sumo_binary or ("sumo-gui" if args.gui else "sumo")
     command = [
-        sumo_binary,
+        sumo_binary or ("sumo-gui" if gui else "sumo"),
         "-c",
         str(SCENARIO_DIR / "scenario.sumocfg"),
         "--start",
         "--quit-on-end",
     ]
+    if demand_file is not None:
+        command += ["--route-files", f"{SCENARIO_DIR / 'routes.rou.xml'},{demand_file.resolve()}"]
+    if seed is not None:
+        command += ["--seed", str(seed)]
+    if output_dir != OUTPUT_DIR:
+        command += [
+            "--tripinfo-output", str(output_dir / "tripinfo.xml"),
+            "--lanechange-output", str(output_dir / "lanechanges.xml"),
+            "--fcd-output", str(output_dir / "fcd.xml"),
+            "--summary-output", str(output_dir / "summary.xml"),
+        ]
 
-    csv_path = OUTPUT_DIR / "traci_timeseries.csv"
+    csv_path = output_dir / "traci_timeseries.csv"
     traci.start(command)
     try:
         with csv_path.open("w", newline="", encoding="utf-8") as csv_file:
@@ -105,6 +123,12 @@ def main() -> None:
     finally:
         traci.close()
 
+    return csv_path
+
+
+def main() -> None:
+    args = parse_args()
+    csv_path = run_scenario(gui=args.gui, sumo_binary=args.sumo_binary)
     print(f"Saved TraCI time series to: {csv_path}")
 
 

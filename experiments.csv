@@ -1,0 +1,4 @@
+scenario,social_vph,cav_weight,chv_weight,hv_weight,bus_vph,seed
+q600,600,1,1,1,60,23423
+q900,900,1,1,1,60,23423
+q1200,1200,1,1,1,60,23423
